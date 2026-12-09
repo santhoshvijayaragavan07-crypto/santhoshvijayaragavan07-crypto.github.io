@@ -22,11 +22,17 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 .menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--acc);transition:width .25s}
 .menu a:hover{color:var(--ink)}.menu a:hover::after{width:100%}
 .mnav{display:none;gap:16px;overflow-x:auto;width:100%;order:3;font-family:var(--mono);font-size:.78rem;padding-bottom:2px}.mnav a{color:var(--mute);text-decoration:none;white-space:nowrap}
-.sw{display:flex;font-family:var(--mono);font-size:.8rem}
-.sw button{background:none;border:1px solid var(--line);color:var(--mute);padding:7px 15px;cursor:pointer;font:inherit;transition:.2s}
-.sw button:first-child{border-radius:99px 0 0 99px}.sw button:last-child{border-radius:0 99px 99px 0;margin-left:-1px}
-.sw button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sw button:not(.on):hover{color:var(--ink);border-color:var(--ink)}
+.sidepick{display:flex;align-items:center;gap:10px}
+.sidepick-lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.sw{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-family:var(--mono);font-size:.8rem}
+.sw button{display:flex;align-items:center;gap:7px;background:none;border:0;border-radius:99px;color:var(--mute);padding:7px 14px;cursor:pointer;font:inherit;transition:background .2s,color .2s}
+.sw .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto;opacity:.5;transition:opacity .2s}
+.sw .dsw{background:#d9480f}
+.sw .dhw{background:#f2b84b}
+.sw button[data-s=sw].on{background:#d9480f;color:#fff6ef}
+.sw button[data-s=hw].on{background:#f2b84b;color:#12283a}
+.sw button.on .dot{opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+.sw button:not(.on):hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
 /* hero */
 .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center;padding:88px 0 80px}
 .kick{font-family:var(--mono);font-size:.78rem;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px}
@@ -93,7 +99,11 @@ footer a{color:var(--ink)}
 .js-rv .rv:not(.in){opacity:0;transform:translateY(18px)}
 .rv{transition:opacity .7s,transform .7s}
 @media(max-width:820px){
- .menu a{display:none}.wrap{padding:0 22px}nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:8px}.menu{justify-content:flex-end}.mnav{display:flex!important}.edu .meta{text-align:left}
+ .menu a{display:none}.wrap{padding:0 22px}nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:8px}.menu{justify-content:flex-end}.mnav{display:flex!important}
+ .sidepick{order:2;width:100%;justify-content:space-between;gap:8px}
+ .sidepick-lbl{font-size:.64rem}
+ .sw{flex:1;max-width:260px}
+ .sw button{flex:1;justify-content:center;padding:10px 8px;font-size:.8rem}.edu .meta{text-align:left}
  .hero{grid-template-columns:1fr;gap:36px;padding:44px 0 52px}.photo{order:-1;width:min(62%,240px);justify-self:start}
  .facts{grid-template-columns:1fr}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
  .about{grid-template-columns:1fr;gap:20px}
@@ -153,7 +163,7 @@ body[data-side=hw] nav{background:color-mix(in srgb,#0b1a27 90%,transparent)}
   <a class="brand" href="#top">Santhosh V</a>
   <div class="mnav"><a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
   <div class="menu"><a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-    <div class="sw" role="tablist" aria-label="Choose side"><button class="on" data-s="sw" role="tab">Software</button><button data-s="hw" role="tab">Hardware</button></div></div>
+    <div class="sidepick"><span class="sidepick-lbl">Portfolio side</span><div class="sw" role="tablist" aria-label="Choose which side of the portfolio to view"><button class="on" data-s="sw" role="tab" aria-selected="true"><i class="dot dsw" aria-hidden="true"></i>Software</button><button data-s="hw" role="tab" aria-selected="false"><i class="dot dhw" aria-hidden="true"></i>Hardware</button></div></div></div>
 </div></nav>
 
 <div class="wrap" id="top">
@@ -256,7 +266,7 @@ const copy={
  hw:{k:'Hardware side',h:"Hi, I'm Santhosh. I design <span>boards</span> that sense and switch.",l:'Final-year ECE student. I lay out PCBs in KiCad, program Arduino and ESP8266 boards, and design digital logic in Verilog.',w:'Hardware projects'}
 };
 const btns=[...document.querySelectorAll('.sw button')];
-function set(s){document.body.dataset.side=s;btns.forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+function set(s){document.body.dataset.side=s;btns.forEach(b=>{b.classList.toggle('on',b.dataset.s===s);b.setAttribute('aria-selected',b.dataset.s===s?'true':'false')});
  kick.textContent=copy[s].k;h1.innerHTML=copy[s].h;lead.textContent=copy[s].l;wh.textContent=copy[s].w;
  history.replaceState(null,'',location.pathname+'#side-'+s);document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'))}
 btns.forEach(b=>b.onclick=()=>set(b.dataset.s));
@@ -331,4 +341,4 @@ if('IntersectionObserver' in window){
 })();
 </script>
 </body>
- </html>
+</html>
