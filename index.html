@@ -236,10 +236,10 @@ body[data-side=hw] nav{background:color-mix(in srgb,#0b1a27 90%,transparent)}
   <div class="side hw-only">
     <div class="hwgrid">
       <article class="hwc" data-ref="U1" data-p="touchy"><div class="hwshot"><img alt="Touchy Tunes board photo" data-shotp="touchy"></div><div class="hwbody"><span class="n">01</span><h3>Touchy Tunes</h3><p>A touch-based musical toy: touch input triggers NE555 tone generation through a buzzer, powered by a 9 V battery. Prototyped in Fritzing, then schematic, PCB layout, routing and 3D visualisation in KiCad.</p><div class="hwfoot"><div class="tags"><span>KiCad</span><span>PCB design</span></div><button class="vbtn" type="button" data-open="touchy">View the design &rarr;</button></div></div></article>
-      <article class="hwc" data-ref="U2" data-p="light"><div class="hwshot"><img alt="Automatic Night Lamp board photo" data-shotp="light" style="--pos:74% 42%;--zoom:1.28"></div><div class="hwbody"><span class="n">02</span><h3>Automatic Night Lamp</h3><p>A custom PCB that switches an LED on in darkness and off in daylight, sensing light with an LDR.</p><div class="hwfoot"><div class="tags"><span>KiCad</span><span>PCB design</span><span>2-layer</span></div><button class="vbtn" type="button" data-open="light">View the design &rarr;</button></div></div></article>
+      <article class="hwc" data-ref="U2" data-p="light"><div class="hwshot"><img alt="Automatic Night Lamp board photo" data-shotp="light" data-shotkey="nl2" style="--pos:50% 28%;--zoom:1.12"></div><div class="hwbody"><span class="n">02</span><h3>Automatic Night Lamp</h3><p>A custom PCB that switches an LED on in darkness and off in daylight, sensing light with an LDR.</p><div class="hwfoot"><div class="tags"><span>KiCad</span><span>PCB design</span><span>2-layer</span></div><button class="vbtn" type="button" data-open="light">View the design &rarr;</button></div></div></article>
       <article class="hwc" data-ref="U3"><div class="hwshot noimg"><span>Photos not added yet</span></div><div class="hwbody"><span class="n">03</span><h3>Smart Weather Monitoring Station</h3><p>A sensor-based weather station built around Arduino and ESP8266.</p><div class="hwfoot"><div class="tags"><span>Arduino</span><span>ESP8266</span><span>Sensors</span></div></div></div></article>
       <article class="hwc" data-ref="U4" data-p="linefollower"><div class="hwshot"><img alt="Line Follower Robot board photo" data-shotp="linefollower"></div><div class="hwbody"><span class="n">04</span><h3>Line Follower Robot</h3><p>A robot that follows a line on the floor using sensors and a microcontroller.</p><div class="hwfoot"><div class="tags"><span>Arduino</span><span>Sensors</span></div><button class="vbtn" type="button" data-open="linefollower">View the design &rarr;</button></div></div></article>
-      <article class="hwc" data-ref="U5" data-p="counter"><div class="hwshot"><img alt="Digital Counter: RTL Simulation and Verification board photo" data-shotp="counter" style="--pos:72% 50%;--zoom:1.25"></div><div class="hwbody"><span class="n">05</span><h3>Digital Counter: RTL Simulation and Verification</h3><p>RTL simulation and verification of a digital counter in Verilog: compiled and simulated with Icarus Verilog, with the waveforms analysed in GTKWave from VCD dumps to check clock-edge behaviour, reset assertions and roll-over.</p><div class="hwfoot"><div class="tags"><span>Digital logic</span></div><button class="vbtn" type="button" data-open="counter">View the design &rarr;</button></div></div></article>
+      <article class="hwc" data-ref="U5" data-p="counter"><div class="hwshot"><img alt="Digital Counter: RTL Simulation and Verification board photo" data-shotp="counter" style="--pos:80% 55%;--zoom:1.15"></div><div class="hwbody"><span class="n">05</span><h3>Digital Counter: RTL Simulation and Verification</h3><p>RTL simulation and verification of a digital counter in Verilog: compiled and simulated with Icarus Verilog, with the waveforms analysed in GTKWave from VCD dumps to check clock-edge behaviour, reset assertions and roll-over.</p><div class="hwfoot"><div class="tags"><span>Digital logic</span></div><button class="vbtn" type="button" data-open="counter">View the design &rarr;</button></div></div></article>
     </div>
   </div>
 </section>
@@ -351,7 +351,7 @@ document.addEventListener('keydown',e=>{
   document.querySelectorAll('img[data-shotp]').forEach(img=>{
    if(img.dataset.done)return;
    const p=HW[img.dataset.shotp]; if(!p||!p.photos||!p.photos.length)return;
-   const src=R(p.photos[0]); if(!src)return;
+   const src=R(img.dataset.shotkey ? 'ASSET:'+img.dataset.shotkey : p.photos[0]); if(!src)return;
    img.src=src; img.dataset.done='1';
    if(p.photos.length>1){
     const t=document.createElement('span'); t.className='hwtally'; t.textContent=p.photos.length+' photos';
@@ -385,4 +385,4 @@ if('IntersectionObserver' in window){
 })();
 </script>
 </body>
-                                                                                                                      </html>
+                                                                             </html>
