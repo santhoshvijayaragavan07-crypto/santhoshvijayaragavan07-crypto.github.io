@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santhosh V | Portfolio</title>
 <meta name="description" content="Final-year ECE student. Software and hardware projects.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Santhosh V">
+<meta property="og:title" content="Santhosh V | ECE student, software and hardware projects">
+<meta property="og:description" content="Final-year Electronics and Communication Engineering student. Job Radar, brain tumour detection, PCB design and Verilog projects.">
+<meta property="og:url" content="https://santhoshvijayaragavan07-crypto.github.io/">
+<meta property="og:image" content="https://santhoshvijayaragavan07-crypto.github.io/photo.jpg">
+<meta property="og:image:alt" content="Santhosh V, final-year ECE student">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Santhosh V | ECE student, software and hardware projects">
+<meta name="twitter:description" content="Final-year Electronics and Communication Engineering student. Job Radar, brain tumour detection, PCB design and Verilog projects.">
+<meta name="twitter:image" content="https://santhoshvijayaragavan07-crypto.github.io/photo.jpg">
 <style>
 :root{--bg:#f4efe6;--bg2:#ece5d8;--ink:#17181c;--mute:#5d5f66;--line:#d8d0c0;--acc:#d9480f;--font:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 body[data-side=hw]{--bg:#0f2233;--bg2:#13293d;--ink:#eaf1f7;--mute:#9db3c6;--line:#2a4560;--acc:#f2b84b}
@@ -181,8 +192,8 @@ body[data-side=hw] nav{background:color-mix(in srgb,#0b1a27 90%,transparent)}
 <body data-side="sw">
 <nav><div class="wrap">
   <a class="brand" href="#top">Santhosh V</a>
-  <div class="mnav"><a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
-  <div class="menu"><a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <div class="mnav"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <div class="menu"><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     <div class="sidepick"><span class="sidepick-lbl">Portfolio side</span><div class="sw" role="tablist" aria-label="Choose which side of the portfolio to view"><button class="on" data-s="sw" role="tab" aria-selected="true"><i class="dot dsw" aria-hidden="true"></i>Software</button><button data-s="hw" role="tab" aria-selected="false"><i class="dot dhw" aria-hidden="true"></i>Hardware</button></div></div></div>
 </div></nav>
 
@@ -224,14 +235,41 @@ body[data-side=hw] nav{background:color-mix(in srgb,#0b1a27 90%,transparent)}
   </div>
 </section>
 
+<section class="blk rv" id="experience">
+  <div class="head"><span class="no">03</span><h2>Experience and certifications</h2></div>
+  <div class="groups">
+    <div><h4>Internship</h4><ul>
+      <li><b>BSNL Telecom, Chennai</b> &mdash; one week, July 2025</li>
+      <li>Exposure to telecommunication systems, switching networks and fibre optic communication</li>
+    </ul></div>
+    <div><h4>Certifications</h4><ul>
+      <li>VLSI SoC Design &mdash; Maven Silicon</li>
+      <li>VLSI Chip Design Workshop &mdash; KRCE Trichy</li>
+      <li>Introduction to Internet of Things &mdash; NPTEL</li>
+      <li>MongoDB Basics &mdash; MongoDB</li>
+      <li>Essential Automation Professional &mdash; Automation Anywhere</li>
+      <li>Robotics Expo &mdash; ROBONOVA 2K25</li>
+      <li>BSNL Telecommunication, Chennai</li>
+    </ul></div>
+    <div><h4>Achievements</h4><ul>
+      <li>Coordinated TechnoCode, a technical event at the department symposium</li>
+      <li>Hackathons and technical innovation events; projects shown at college project expos</li>
+      <li>1st place, state-level yoga competition</li>
+      <li>Rashtrabhasha &mdash; Dakshina Bharat Hindi Prachar Sabha</li>
+      <li>Research paper on privacy-preserving brain tumour detection with my guide, in submission</li>
+    </ul></div>
+  </div>
+</section>
+
 <section class="blk rv" id="projects">
-  <div class="head"><span class="no">03</span><h2 id="wh">Software projects</h2></div>
+  <div class="head"><span class="no">04</span><h2 id="wh">Software projects</h2></div>
   <div class="side sw-only">
     <div class="row"><div class="n">01</div><div><h3>Job Radar</h3><p>A self-refreshing dashboard of fresher ECE jobs. Python and JobSpy collect listings, Pandas cleans and scores them, and a daily GitHub Actions run feeds an HTML/CSS/JS dashboard hosted on Vercel. The dashboard now carries <b>Job Matcher v2</b>: paste a resume and a posting to get a match score, the skills that match, the ones that are missing and short suggestions, running in the browser with keyword matching and no API key. The full version, with Gemini scoring, embeddings, SQLite history and Docker, is not public yet.</p><span class="lk"><a href="https://job-radar-3k11.vercel.app/" target="_blank" rel="noopener">Live dashboard &rarr;</a><a href="https://github.com/santhoshvijayaragavan07-crypto/Job-radar" target="_blank" rel="noopener">Code on GitHub &rarr;</a></span></div><div class="tags"><span>Python</span><span>Pandas</span><span>GitHub Actions</span><span>JavaScript</span></div></div>
-    <div class="row"><div class="n">02</div><div><h3>Brain tumour detection app</h3><p>A Streamlit app for brain tumour detection with Grad-CAM and Grad-CAM++ heatmaps, written up in a research paper with my guide. Trained on the Epic and CSCR hospital dataset. The upload flow encrypts the image before inference as a demonstration of the privacy approach in the paper; the image is still processed on Streamlit Cloud. Research prototype; accuracy figures come from a demo training run on the dataset's provided split and are not clinical validation. Not a diagnostic tool: please don't upload anyone's real scan.</p><span class="lk"><a href="https://brain-tumour-detection-santhosh.streamlit.app/" target="_blank" rel="noopener">Live demo &rarr;</a><span class="wake">May take about 30 seconds to wake on the first visit</span><span class="sep"> &middot; </span> <a href="https://github.com/santhoshvijayaragavan07-crypto/Brain-tumour-detection" target="_blank" rel="noopener">Code on GitHub &rarr;</a></span></div><div class="tags"><span>Python</span><span>Streamlit</span><span>Deep learning</span><span>Grad-CAM</span></div></div>
-    <div class="row"><div class="n">03</div><div><h3>Stock research AI</h3><p>A prototype research assistant where a bull agent, a bear agent and a judge debate a stock. Uses Gemini and Tavily search, with a Streamlit front end. A key-free demo of the same structure runs live: the three views are rules, prices come from Yahoo Finance, and no API key is used.</p><span class="lk"><a href="https://stock-research-demo.streamlit.app/" target="_blank" rel="noopener">Live demo &rarr;</a></span></div><div class="tags"><span class="t">Prototype</span><span>Python</span><span>Gemini API</span><span>Tavily</span><span>Streamlit</span></div></div>
-    <div class="row"><div class="n">04</div><div><h3>Gesture Sign Converter</h3><p>Converts hand signs to text using computer vision with MediaPipe and OpenCV, in a Streamlit app. The original runs on a local machine with a webcam; the same finger logic now runs in the browser as a live demo.</p><span class="lk"><a href="gesture.html">Live demo &rarr;</a> &middot; <a href="https://github.com/santhoshvijayaragavan07-crypto/gesture_sign" target="_blank" rel="noopener">Code on GitHub &rarr;</a></span></div><div class="tags"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>Streamlit</span></div></div>
-    <div class="row"><div class="n">05</div><div><h3>This portfolio site</h3><p>Two sides on one page, software and hardware, switched in the header. Hand-written HTML, CSS and JavaScript with no framework: the hardware cards open a design viewer with the board photos, and the gesture demo runs MediaPipe in the browser. Served from GitHub Pages.</p><span class="lk"><a href="https://github.com/santhoshvijayaragavan07-crypto/santhoshvijayaragavan07-crypto.github.io" target="_blank" rel="noopener">Code on GitHub &rarr;</a></span></div><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div></div>
+    <div class="row"><div class="n">02</div><div><h3>Brain tumour segmentation with a quantum neural network</h3><p>My final-year project: an experimental quantum neural network segmentation pipeline in Python, trained and evaluated on a local Windows machine. Work in progress, with early results around Dice 0.32.</p></div><div class="tags"><span>Python</span><span>Quantum ML</span><span>Segmentation</span></div></div>
+    <div class="row"><div class="n">03</div><div><h3>Brain tumour detection app</h3><p>A Streamlit app for brain tumour detection with Grad-CAM and Grad-CAM++ heatmaps, written up in a research paper with my guide. Trained on the Epic and CSCR hospital dataset. The upload flow encrypts the image before inference as a demonstration of the privacy approach in the paper; the image is still processed on Streamlit Cloud. Research prototype; accuracy figures come from a demo training run on the dataset's provided split and are not clinical validation. Not a diagnostic tool: please don't upload anyone's real scan.</p><span class="lk"><a href="https://brain-tumour-detection-santhosh.streamlit.app/" target="_blank" rel="noopener">Live demo &rarr;</a><span class="wake">May take about 30 seconds to wake on the first visit</span><span class="sep"> &middot; </span> <a href="https://github.com/santhoshvijayaragavan07-crypto/Brain-tumour-detection" target="_blank" rel="noopener">Code on GitHub &rarr;</a></span></div><div class="tags"><span>Python</span><span>Streamlit</span><span>Deep learning</span><span>Grad-CAM</span></div></div>
+    <div class="row"><div class="n">04</div><div><h3>Stock research AI</h3><p>A prototype research assistant where a bull agent, a bear agent and a judge debate a stock. Uses Gemini and Tavily search, with a Streamlit front end. A key-free demo of the same structure runs live: the three views are rules, prices come from Yahoo Finance, and no API key is used.</p><span class="lk"><a href="https://stock-research-demo.streamlit.app/" target="_blank" rel="noopener">Live demo &rarr;</a><span class="wake">May take about 30 seconds to wake on the first visit</span></span></div><div class="tags"><span class="t">Prototype</span><span>Python</span><span>Gemini API</span><span>Tavily</span><span>Streamlit</span></div></div>
+    <div class="row"><div class="n">05</div><div><h3>Gesture Sign Converter</h3><p>Converts hand signs to text using computer vision with MediaPipe and OpenCV, in a Streamlit app. The original runs on a local machine with a webcam; the same finger logic now runs in the browser as a live demo.</p><span class="lk"><a href="gesture.html">Live demo &rarr;</a> &middot; <a href="https://github.com/santhoshvijayaragavan07-crypto/gesture_sign" target="_blank" rel="noopener">Code on GitHub &rarr;</a></span></div><div class="tags"><span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>Streamlit</span></div></div>
+    <div class="row"><div class="n">06</div><div><h3>This portfolio site</h3><p>Two sides on one page, software and hardware, switched in the header. Hand-written HTML, CSS and JavaScript with no framework: the hardware cards open a design viewer with the board photos, and the gesture demo runs MediaPipe in the browser. Served from GitHub Pages.</p><span class="lk"><a href="https://github.com/santhoshvijayaragavan07-crypto/santhoshvijayaragavan07-crypto.github.io" target="_blank" rel="noopener">Code on GitHub &rarr;</a></span></div><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div></div>
   </div>
   <div class="side hw-only">
     <div class="hwgrid">
@@ -245,21 +283,21 @@ body[data-side=hw] nav{background:color-mix(in srgb,#0b1a27 90%,transparent)}
 </section>
 
 <section class="blk rv" id="skills">
-  <div class="head"><span class="no">04</span><h2>Skills</h2></div>
+  <div class="head"><span class="no">05</span><h2>Skills</h2></div>
   <div class="side sw-only"><div class="groups">
-    <div><h4>Languages</h4><ul><li>Python</li><li>JavaScript</li><li>HTML and CSS</li></ul></div>
-    <div><h4>Frameworks and data</h4><ul><li>Streamlit</li><li>Pandas</li></ul></div>
-    <div><h4>Tools</h4><ul><li>Git and GitHub</li><li>GitHub Actions</li><li>VS Code</li></ul></div>
+    <div><h4>Languages</h4><ul><li>Python</li><li>JavaScript</li><li>C</li><li>Java</li><li>SQL</li><li>HTML and CSS</li></ul></div>
+    <div><h4>Frameworks and data</h4><ul><li>Streamlit</li><li>Pandas</li><li>MongoDB</li></ul></div>
+    <div><h4>Tools</h4><ul><li>Git and GitHub</li><li>GitHub Actions</li><li>VS Code</li><li>Linux</li></ul></div>
   </div></div>
   <div class="side hw-only"><div class="groups">
     <div><h4>Design</h4><ul><li>KiCad</li><li>PCB layout</li></ul></div>
-    <div><h4>Digital</h4><ul><li>Verilog</li><li>Digital logic</li></ul></div>
+    <div><h4>Digital</h4><ul><li>Verilog</li><li>Digital logic</li><li>Icarus Verilog</li><li>GTKWave</li></ul></div>
     <div><h4>Embedded</h4><ul><li>Arduino</li><li>ESP8266</li><li>Sensors</li></ul></div>
   </div></div>
 </section>
 
 <section class="blk rv contact" id="contact">
-  <div class="head"><span class="no">05</span><h2>Contact</h2></div>
+  <div class="head"><span class="no">06</span><h2>Contact</h2></div>
   <div class="big">Want to talk about a project or an opening? Reach me any of these ways.</div>
   <div class="clist">
     <a href="tel:+919043101809"><small>Phone</small><b>+91 90431 01809</b></a>
@@ -385,4 +423,4 @@ if('IntersectionObserver' in window){
 })();
 </script>
 </body>
- </html>
+</html>
